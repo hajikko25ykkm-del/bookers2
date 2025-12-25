@@ -1,0 +1,45 @@
+<div class="container py-3">
+  <div class="row">
+    
+    <div class="col-md-3">
+      <%= render 'users/info', user: @user %> 
+      
+      <div class="card border-0">
+        <div class="card-header border-0">
+          <h3 class="mb-0">New book</h3>
+        </div>
+        <div class="card-body">
+          <%= render 'new', book: @book %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8 offset-md-1">
+      <h3 class="mb-3">Book detail</h3>
+      <table class="table table-striped">
+        <tbody>
+          <tr>
+            <td>
+              <%= link_to user_path(@book_detail.user) do %>
+                <%= image_tag @book_detail.user.get_profile_image(100, 100) %><br>
+                <%= @book_detail.user.name %>
+              <% end %>
+            </td>
+            <td><%= link_to @book_detail.title, book_path(@book_detail) %></td>
+            <td><%= @book_detail.body %></td>
+
+            <% if @book_detail.user == current_user %>
+              <td>
+                <%= link_to "Edit", edit_book_path(@book_detail), class: "btn btn-sm btn-success" %>
+              </td>
+              <td>
+                <%= link_to "Destroy", book_path(@book_detail), method: :delete, data: { confirm: "本当に消しますか？" }, class: "btn btn-sm btn-danger" %>
+              </td>
+            <% end %>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+</div>

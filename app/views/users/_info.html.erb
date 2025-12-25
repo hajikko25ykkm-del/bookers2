@@ -1,0 +1,31 @@
+<div class="mb-4">
+  <h2>User info</h2>
+
+  <div class="pt-2">
+
+    <div class="mb-2">
+      <% if user.profile_image.attached? %>
+        <%= image_tag user.profile_image, size: "100x100" %>
+      <% else %>
+        <%= image_tag 'no_image', size: "100x100" %>
+      <% end %>
+    </div>
+    
+    <div class="d-flex mb-1">
+      <p class="font-weight-bold mb-0">name</p>
+      <p class="mb-0 ml-5"><%= user.name %></p>
+    </div>
+
+    <hr class="mt-2 mb-3">
+
+    <div class="d-flex">
+      <p class="font-weight-bold mb-1 mr-2">introduction</p> 
+      <p class="mb-1 flex-grow-1"><%= user.introduction %></p> 
+    </div>
+
+      <%= link_to edit_user_path(user), class: "btn btn-outline-secondary btn-block p-1" do %>
+        <i class="fas fa-user-cog"></i>
+      <% end %>
+  </div>
+
+</div>
